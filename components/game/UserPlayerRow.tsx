@@ -3,8 +3,8 @@ import AttackerHand from "@/components/game/attackerHand";
 import { CardDragImpl, PlayerCardBoardRefs } from "@/components/game/board";
 import DefenderHand from "@/components/game/defenderHand";
 import TsarCardWithDeck from "@/components/game/tsarCardWithDeck";
+import { PLAYER_ROLE } from "@/models/Player";
 import { useGameStore } from "@/store/game.store";
-import { PLAYER_ROLE } from "@/types";
 import React from "react";
 import { Text, View } from "react-native";
 

@@ -1,5 +1,5 @@
+import { Room } from "@/models/Room";
 import { useAuthStore } from "@/store/auth.store";
-import { Room } from "@/types";
 import { Alert } from "react-native";
 import { create } from "zustand";
 import { SocketStatus, useSocketStore } from "./socket.store";
@@ -31,10 +31,10 @@ export const useRoomStore = create<RoomState>((set) => ({
       });
 
       socket.on("forceDisconnection", () => {
-        socket.disconnect();
         set({ room: null });
       });
       socket.on("roomData", (room: Room) => {
+        console.log("roomData event received:", room);
         set({ room: room });
       });
 
@@ -51,7 +51,8 @@ export const useRoomStore = create<RoomState>((set) => ({
       if (roomName.length === 0) throw new Error("Room name is empty.");
       const { socket, connectionStatus } = useSocketStore.getState();
       const user = useAuthStore.getState().user;
-      if (!user || !socket) throw new Error("User or socket are null.");
+      if (!user) throw new Error("User is not set.");
+      if (!socket) throw new Error("Socket is not set.");
       if (connectionStatus !== SocketStatus.CONNECTED)
         throw new Error("Socket is not connected.");
 
@@ -68,7 +69,8 @@ export const useRoomStore = create<RoomState>((set) => ({
       if (roomId.length === 0) throw new Error("Room id is empty.");
       const user = useAuthStore.getState().user;
       const { socket, connectionStatus } = useSocketStore.getState();
-      if (!socket || !user) throw new Error("User or socket are not set.");
+      if (!user) throw new Error("User is not set.");
+      if (!socket) throw new Error("Socket is not set.");
       if (connectionStatus !== SocketStatus.CONNECTED)
         throw new Error("Socket is not connected.");
 
@@ -84,7 +86,7 @@ export const useRoomStore = create<RoomState>((set) => ({
       const socket = useSocketStore.getState().socket;
       if (!socket) throw new Error("Socket is null.");
 
-      socket.disconnect();
+      socket.emit("leaveRoom");
     } catch (e: any) {
       Alert.alert("Leave Room Error", e.toString());
     } finally {

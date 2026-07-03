@@ -1,4 +1,4 @@
-import { Player } from "@/types";
+import { Player } from "@/models/Player";
 import React from "react";
 import { View } from "react-native";
 import Avatar from "../profile/avatar";

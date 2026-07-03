@@ -1,5 +1,5 @@
+import { PlayedCards } from "@/Card";
 import PlayedCardPair from "@/components/game/playedCardPair";
-import { PlayedCards } from "@/types";
 import React from "react";
 import { FlatList, View } from "react-native";
 

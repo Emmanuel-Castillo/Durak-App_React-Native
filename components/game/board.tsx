@@ -10,10 +10,12 @@ import {
   initRightPlayers,
   initTopPlayers,
 } from "@/lib/sortPlayers";
+import { Card, PlayedCards } from "@/models/Card";
+import { GAME_STATE } from "@/models/Game";
+import { Player } from "@/models/Player";
 import { useAuthStore } from "@/store/auth.store";
 import { useGameStore } from "@/store/game.store";
 import { useRoomStore } from "@/store/room.store";
-import { Card, GAME_STATE, PlayedCards, Player } from "@/types";
 import cn from "clsx";
 import { Redirect } from "expo-router";
 import React, { RefObject, useEffect, useRef, useState } from "react";

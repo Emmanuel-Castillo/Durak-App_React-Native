@@ -1,5 +1,5 @@
+import { Card } from "@/Card";
 import CustomCard from "@/components/shared/customCard";
-import { Card } from "@/types";
 import React from "react";
 import { FlatList, Text, View } from "react-native";
 

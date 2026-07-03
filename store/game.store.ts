@@ -1,6 +1,8 @@
 import { sortPlayersStartingWithUser } from "@/lib/sortPlayers";
+import { Card, PlayedCards } from "@/models/Card";
+import { Game, GAME_STATE } from "@/models/Game";
+import { Player } from "@/models/Player";
 import { useAuthStore } from "@/store/auth.store";
-import { Card, Game, GAME_STATE, PlayedCards, Player } from "@/types";
 import { create } from "zustand";
 import { useSocketStore } from "./socket.store";
 

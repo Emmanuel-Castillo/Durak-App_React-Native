@@ -3,6 +3,8 @@ import { io, Socket } from "socket.io-client";
 import { create } from "zustand";
 
 export enum SocketStatus {
+  IDLE,
+  CONNECTING,
   CONNECTED,
   DISCONNECTED,
   CONNECTION_TIMEOUT,
@@ -10,17 +12,15 @@ export enum SocketStatus {
 
 type SocketState = {
   socket: Socket | null;
-  loadingConnection: boolean;
   connectionStatus: SocketStatus;
   connectSocket: () => void;
 };
 export const useSocketStore = create<SocketState>((set) => ({
   socket: null,
-  loadingConnection: false,
-  connectionStatus: SocketStatus.DISCONNECTED,
+  connectionStatus: SocketStatus.IDLE,
   connectSocket: () => {
     try {
-      set({ loadingConnection: true });
+      set({ connectionStatus: SocketStatus.CONNECTING });
       const socket = io(process.env.EXPO_PUBLIC_SERVER_URL, {
         transports: ["websocket"],
         timeout: 5000,
@@ -35,25 +35,25 @@ export const useSocketStore = create<SocketState>((set) => ({
             "Connection Error",
             "Socket cannot connect to server. Restart app or try again later.",
           );
+          socket.disconnect();
           set({
+            socket: null,
             connectionStatus: SocketStatus.CONNECTION_TIMEOUT,
-            loadingConnection: false,
           });
         }
       });
 
       socket.on("connect", () => {
         set({
+          socket,
           connectionStatus: SocketStatus.CONNECTED,
-          loadingConnection: false,
         });
       });
 
       socket.on("disconnect", () => {
+        socket.disconnect();
         set({ socket: null, connectionStatus: SocketStatus.DISCONNECTED });
       });
-
-      set({ socket });
     } catch (e: any) {
       Alert.alert("Socket Error", e.toString());
     }

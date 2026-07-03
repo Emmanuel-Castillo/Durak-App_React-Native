@@ -1,5 +1,5 @@
+import { PlayedCards } from "@/Card";
 import CustomCard from "@/components/shared/customCard";
-import { PlayedCards } from "@/types";
 import React, { useEffect, useRef } from "react";
 import { Animated, View } from "react-native";
 

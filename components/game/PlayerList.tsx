@@ -1,6 +1,6 @@
 import OpponentHand from "@/components/game/opponentHand";
 import OpponentStats from "@/components/game/opponentStats";
-import { Player } from "@/types";
+import { Player } from "@/models/Player";
 import React from "react";
 import { FlatList, View } from "react-native";
 

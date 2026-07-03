@@ -1,19 +1,15 @@
 import RoomSetter from "@/components/home/RoomSetter";
 import UserCard from "@/components/profile/UserCard";
-import { useAuthStore } from "@/store/auth.store";
 import { useRoomStore } from "@/store/room.store";
 import { SocketStatus, useSocketStore } from "@/store/socket.store";
 import { Redirect } from "expo-router";
 import React, { useEffect } from "react";
+import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const Home = () => {
   const { subscribeToRoomEvents, room } = useRoomStore();
-  const { connectSocket, connectionStatus } = useSocketStore();
-  const { user } = useAuthStore();
-  useEffect(() => {
-    connectSocket();
-  }, []);
+  const { connectionStatus } = useSocketStore();
 
   useEffect(() => {
     if (connectionStatus === SocketStatus.CONNECTED) subscribeToRoomEvents();
@@ -22,9 +18,13 @@ const Home = () => {
   if (room) return <Redirect href={"/(play)/room"} />;
   return (
     <SafeAreaView className={"themed-view gap-4"}>
-      {user && <UserCard user={user} />}
-      <RoomSetter setterType={"Join"} />
-      <RoomSetter setterType={"Create"} />
+      <View className="h-1/2">
+        <UserCard />
+      </View>
+      <View className="h-1/2 gap-4">
+        <RoomSetter setterType={"Create"} />
+        <RoomSetter setterType={"Join"} />
+      </View>
     </SafeAreaView>
 
     //

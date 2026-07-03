@@ -1,4 +1,4 @@
-import { Player } from "@/types";
+import { Player } from "@/models/Player";
 
 export function sortPlayersStartingWithUser(userId: string, players: Player[]) {
   const userPlayerIndex = players.findIndex((p) => p.user.id === userId);

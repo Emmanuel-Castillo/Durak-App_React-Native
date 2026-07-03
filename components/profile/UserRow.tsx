@@ -1,4 +1,4 @@
-import { User } from "@/types";
+import { User } from "@/models/User";
 import React from "react";
 import { Text, View } from "react-native";
 import Avatar from "./avatar";

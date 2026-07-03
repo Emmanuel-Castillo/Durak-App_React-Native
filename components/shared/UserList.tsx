@@ -1,4 +1,4 @@
-import { User } from "@/types";
+import { User } from "@/Card";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React from "react";

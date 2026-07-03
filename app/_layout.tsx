@@ -1,5 +1,5 @@
+import { User } from "@/models/User";
 import { useAuthStore } from "@/store/auth.store";
-import { User } from "@/types";
 import { Stack } from "expo-router";
 import React, { useEffect } from "react";
 import "./global.css";

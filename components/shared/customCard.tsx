@@ -1,5 +1,5 @@
 import { allCards } from "@/assets/cards/allCards";
-import { Card } from "@/types";
+import { Card } from "@/Card";
 import React from "react";
 import { Image, View } from "react-native";
 

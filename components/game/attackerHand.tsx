@@ -1,7 +1,9 @@
 import { PlayerHandProps } from "@/components/game/defenderHand";
 import DraggableCard, { LayoutInfo } from "@/components/shared/DraggableCard";
+import { Card } from "@/models/Card";
+import { GAME_STATE } from "@/models/Game";
+import { PLAYER_ROLE } from "@/models/Player";
 import { useGameStore } from "@/store/game.store";
-import { Card, GAME_STATE, PLAYER_ROLE } from "@/types";
 import { AntDesign } from "@expo/vector-icons";
 import React, { useEffect, useRef } from "react";
 import { FlatList, Text, TouchableOpacity, View } from "react-native";

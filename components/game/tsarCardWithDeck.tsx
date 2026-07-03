@@ -1,5 +1,6 @@
 import CustomCard from "@/components/shared/customCard";
-import { Card, GAME_STATE } from "@/types";
+import { Card } from "@/models/Card";
+import { GAME_STATE } from "@/models/Game";
 import React from "react";
 import { Text, View } from "react-native";
 

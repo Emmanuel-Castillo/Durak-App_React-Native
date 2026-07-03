@@ -1,5 +1,5 @@
+import { Card } from "@/Card";
 import CustomCard, { CardProps } from "@/components/shared/customCard";
-import { Card } from "@/types";
 import React, { useRef } from "react";
 import { Animated, PanResponder, View } from "react-native";
 

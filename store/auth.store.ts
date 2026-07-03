@@ -1,4 +1,4 @@
-import { User } from "@/types";
+import { User } from "@/models/User";
 import { create } from "zustand";
 
 type AuthState = {

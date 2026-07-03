@@ -1,7 +1,8 @@
 import { CardDragImpl, PlayerCardBoardRefs } from "@/components/game/board";
 import DraggableCard, { LayoutInfo } from "@/components/shared/DraggableCard";
+import { Card } from "@/models/Card";
+import { GAME_STATE } from "@/models/Game";
 import { useGameStore } from "@/store/game.store";
-import { Card, GAME_STATE } from "@/types";
 import { AntDesign } from "@expo/vector-icons";
 import React, { useEffect, useRef, useState } from "react";
 import { FlatList, Text, TouchableOpacity, View } from "react-native";

@@ -1,11 +1,11 @@
-import { Player } from "@/types";
+import { Player } from "@/Card";
 import React, { useEffect } from "react";
 import { Text, View } from "react-native";
 import Animated, {
-    useAnimatedStyle,
-    useSharedValue,
-    withDelay,
-    withTiming,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withTiming,
 } from "react-native-reanimated";
 import Avatar from "../profile/avatar";
 
