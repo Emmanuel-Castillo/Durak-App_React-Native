@@ -34,7 +34,6 @@ export const useRoomStore = create<RoomState>((set) => ({
         set({ room: null });
       });
       socket.on("roomData", (room: Room) => {
-        console.log("roomData event received:", room);
         set({ room: room });
       });
 
